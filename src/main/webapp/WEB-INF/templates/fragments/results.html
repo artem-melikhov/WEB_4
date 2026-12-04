@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <section id="results-section" th:fragment="results">
+    <h2>История проверок</h2>
+    <p id="result-error" role="status" th:if="${error}" th:text="${error}"></p>
+    <div class="table-scroll">
+      <table id="results">
+        <thead>
+          <tr>
+            <th>X</th>
+            <th>Y</th>
+            <th>R</th>
+            <th>Результат</th>
+            <th>Время обработки, мс</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="row : ${snapshot.results}"
+              th:attr="data-x=${row.x.toPlainString()},data-y=${row.y.toPlainString()},data-r=${row.r.toPlainString()},data-hit=${row.hit}">
+            <td th:text="${row.x.toPlainString()}"></td>
+            <td th:text="${row.y.toPlainString()}"></td>
+            <td th:text="${row.r.toPlainString()}"></td>
+            <td th:text="${row.hit ? 'Попадание' : 'Промах'}"></td>
+            <td th:text="${#numbers.formatDecimal(row.durationMs, 1, 3)}"></td>
+          </tr>
+          <tr th:if="${snapshot.total == 0}">
+            <td colspan="5">Проверок пока нет</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</body>
+</html>

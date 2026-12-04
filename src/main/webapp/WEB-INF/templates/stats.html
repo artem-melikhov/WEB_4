@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная работа 4 — статистика</title>
+  <link rel="stylesheet" th:href="@{/static/style.css}">
+</head>
+<body>
+  <header id="header">Лабораторная работа №4</header>
+  <nav><span>Статистика</span><a th:href="@{/points}">Проверка точки</a></nav>
+  <main class="statistics">
+    <h1>Статистика проверок</h1>
+    <dl id="statistics">
+      <div><dt>Всего точек</dt><dd id="total" th:text="${snapshot.total}"></dd></div>
+      <div><dt>Попаданий</dt><dd id="hits" th:text="${snapshot.hits}"></dd></div>
+      <div><dt>Промахов</dt><dd id="misses" th:text="${snapshot.misses}"></dd></div>
+    </dl>
+    <p>Последняя очистка: <span id="last-cleared" th:text="${lastCleared}"></span></p>
+    <p><button id="clear-button" type="button">Очистить состояние</button></p>
+    <noscript><p>Для подтверждения очистки включите JavaScript.</p></noscript>
+    <dialog id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-description">
+      <h2 id="clear-title">Очистить историю?</h2>
+      <p id="clear-description">Все сохранённые точки будут удалены.</p>
+      <form id="clear-form" method="post" th:action="@{/clear}">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <div class="dialog-buttons">
+          <button id="cancel-clear" type="button" autofocus>Отмена</button>
+          <button id="confirm-clear" type="submit" class="danger">Очистить</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <script th:src="@{/static/stats.js}"></script>
+</body>
+</html>

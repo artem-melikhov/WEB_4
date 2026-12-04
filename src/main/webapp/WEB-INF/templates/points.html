@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная работа 4 — проверка точки</title>
+  <link rel="stylesheet" th:href="@{/static/style.css}">
+</head>
+<body>
+  <header id="header">Мелихов Артём Александрович, P3230, вариант 93438874</header>
+  <nav><a th:href="@{/}">Статистика</a><span>Проверка точки</span></nav>
+  <main>
+    <table id="main-table">
+      <tr>
+        <td class="plot-cell">
+          <canvas id="plot" width="400" height="400" aria-label="Координатная плоскость с заданной областью">
+            Для отображения графика нужен браузер с поддержкой Canvas.
+          </canvas>
+          <p class="hint">Выберите R и нажмите на график, чтобы проверить точку.</p>
+          <p class="hint">Зелёные точки — попадания, красные — промахи. Показаны точки с выбранным R.</p>
+        </td>
+        <td>
+          <form id="point-form" method="post" th:action="@{/points}" th:attr="data-graph-url=@{/points/graph}">
+            <input type="hidden" name="_csrf" th:value="${csrfToken}">
+            <p>
+              <label for="x">X:</label>
+              <select id="x" name="x">
+                <option value="" disabled th:selected="${xText == ''}">Выберите X</option>
+                <option th:each="value : ${xValues}" th:value="${value}" th:text="${value}"
+                        th:selected="${xText == value.toString()}"></option>
+              </select>
+            </p>
+            <p>
+              <label for="y">Y:</label>
+              <input id="y" name="y" type="text" placeholder="Y ∈ (−5; 3)" maxlength="15"
+                     inputmode="decimal" th:value="${yText}">
+            </p>
+            <fieldset id="radius-values">
+              <legend>R:</legend>
+              <input id="r" name="r" type="hidden" th:value="${rText}" disabled>
+              <button th:each="value : ${rValues}" type="button" class="radius-button"
+                      th:attr="data-r=${value},aria-pressed=${rText == value.toString()}"
+                      th:text="${value}"></button>
+            </fieldset>
+            <noscript>
+              <p>
+                <label for="r-fallback">R для отправки без JavaScript:</label>
+                <select id="r-fallback" name="r">
+                  <option value="" disabled th:selected="${rText == ''}">Выберите R</option>
+                  <option th:each="value : ${rValues}" th:value="${value}" th:text="${value}"
+                          th:selected="${rText == value.toString()}"></option>
+                </select>
+              </p>
+              <p>Для работы графика включите JavaScript.</p>
+            </noscript>
+            <p><button id="submit-point" type="submit">Проверить</button></p>
+            <p id="form-error" role="status" th:text="${error}"></p>
+          </form>
+        </td>
+      </tr>
+    </table>
+    <section th:replace="~{fragments/results :: results}"></section>
+  </main>
+  <script th:src="@{/static/points.js}"></script>
+</body>
+</html>
